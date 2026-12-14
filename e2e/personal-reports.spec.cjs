@@ -13,7 +13,7 @@ test('años cobrados y meses se calculan sin lecturas, escrituras ni cambios de 
  await expect(amount(page,'Total del periodo (bruto)')).toContainText('100,25');await expect(amount(page,'Cobrado')).toContainText('100,25');await expect(amount(page,'Pendiente de cobro (bruto)')).toContainText('0,00');
  await page.screenshot({path:info.outputPath('mi-informe.jpg')});
  await page.getByLabel('Año del informe',{exact:true}).selectOption('2025');await expect(amount(page,'Total del periodo (bruto)')).toContainText('200,50');
- await page.getByLabel('Periodo del informe',{exact:true}).selectOption('month');await page.getByLabel('Mes y año del informe',{exact:true}).fill('2025-02');await expect(amount(page,'Total del periodo (bruto)')).toContainText('20,50');
+ await page.getByLabel('Periodo del informe',{exact:true}).selectOption('month');await page.getByLabel('Año del mes del informe',{exact:true}).selectOption('2025');await page.locator('#reports-personal-panel').getByLabel('Mes del informe',{exact:true}).selectOption('02');await expect(amount(page,'Total del periodo (bruto)')).toContainText('20,50');
  await expect(page.locator('#lista-eventos .session-card-main')).toHaveCount(3);expect(requests).toEqual([]);expect(errors).toEqual([]);
 });
 test('buscar y seleccionar varios grupos conserva selección y filtra también el CSV',async({page})=>{

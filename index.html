@@ -526,7 +526,7 @@
             <div class="reports-personal-intro"><h3>Tu resumen económico</h3><p>Consulta el total, lo cobrado y lo pendiente por periodo y grupos.</p></div>
             <div class="reports-scope report-personal-filters">
               <label>Periodo<select id="report-period" aria-label="Periodo del informe"><option value="month">Mes y año</option><option value="year">Año completo</option><option value="custom">Fechas personalizadas</option><option value="course">Curso escolar</option><option value="all">Todo el histórico</option></select></label>
-              <label id="report-month-fields">Mes y año<input id="report-month" type="month" aria-label="Mes y año del informe"></label>
+              <div id="report-month-fields" class="report-month-controls"><label>Mes<select id="report-month" aria-label="Mes del informe"><option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option><option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label><label>Año<select id="report-month-year" aria-label="Año del mes del informe"></select></label></div>
               <label id="report-year-fields" hidden>Año<select id="report-year" aria-label="Año del informe"></select></label>
               <label id="report-course-fields" hidden>Curso<select id="report-course" aria-label="Curso del informe"></select></label>
               <div id="report-custom-fields" class="report-date-range" hidden><label>Desde<input id="report-from" type="date" aria-label="Fecha inicial del informe" aria-describedby="report-error"></label><label>Hasta<input id="report-to" type="date" aria-label="Fecha final del informe" aria-describedby="report-error"></label></div>
@@ -543,6 +543,7 @@
             </div>
             <p id="report-error" class="report-warning" role="alert" hidden></p>
             <p id="report-scope-summary" class="report-scope-summary" role="status" aria-live="polite"></p>
+            <p id="report-data-note" class="report-data-note"></p>
             <div id="stats-info" aria-live="polite">Conecta Google para cargar tus sesiones.</div>
             <button id="report-export" class="reports-csv" type="button" disabled><i data-lucide="download" aria-hidden="true"></i><span>Descargar sesiones CSV</span></button>
           </section>

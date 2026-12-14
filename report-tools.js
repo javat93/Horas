@@ -37,14 +37,19 @@ function filterSessions(events,scope={},dateISO,groupId){
  const selected=new Set(Array.isArray(scope.grupos)?scope.grupos:scope.grupo?[scope.grupo]:[]);
  return events.filter(e=>{if(selected.size&&!selected.has(groupId(e.grupo)))return false;if(!range.from)return true;const date=dateISO(e.fechaStr||'');return validDate(date)&&date>=range.from&&date<=range.to;});
 }
+function reportAmount(event){return Object.prototype.hasOwnProperty.call(event,'reportTotal')?event.reportTotal:event.amountWarning?null:event.total;}
 function financialSummary(events){
- let total=0,collected=0,pending=0,invalidAmounts=0,performed=0;
- for(const e of events){if(e.realizado)performed++;if(e.amountWarning||typeof e.total!=='number'||!Number.isFinite(e.total)){invalidAmounts++;continue;}const cents=Math.round(e.total*100);total+=cents;if(e.pagado)collected+=cents;else pending+=cents;}
- const retention=Math.round(pending*.35);
- return {total:total/100,collected:collected/100,pending:pending/100,retention:retention/100,net:(pending-retention)/100,invalidAmounts,count:events.length,performed};
+ // Decimal rounding avoids 1.005 * 100 becoming 100.49999999999999.
+ const cents=value=>{const [mantissa,exponent='0']=String(Math.abs(value)).toLowerCase().split('e'),[whole,fraction='']=mantissa.split('.');const shift=2+Number(exponent)-fraction.length;let n=BigInt(whole+fraction);if(shift>=0)n*=10n**BigInt(shift);else{const divisor=10n**BigInt(-shift);n=(n+divisor/2n)/divisor;}return value<0?-n:n;};
+ let total=0n,collected=0n,pending=0n,invalidAmounts=0,performed=0;
+ for(const e of events){if(e.realizado)performed++;const value=reportAmount(e);if(typeof value!=='number'||!Number.isFinite(value)){invalidAmounts++;continue;}const amount=cents(value);total+=amount;if(e.pagado)collected+=amount;else pending+=amount;}
+ const retention=(pending<0n?-1n:1n)*((pending<0n?-pending:pending)*35n+50n)/100n;
+ const values={total,collected,pending,retention,net:pending-retention};
+ if(Object.values(values).some(n=>n>BigInt(Number.MAX_SAFE_INTEGER)||n< -BigInt(Number.MAX_SAFE_INTEGER)))return {error:'Los importes exceden el límite de precisión del informe. Revisa las sesiones antes de exportar.'};
+ return {...Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Number(value)/100])),invalidAmounts,count:events.length,performed};
 }
 function repertoire(themes,assignments,grupo,same){return assignments.filter(a=>a.activo&&same(a.grupo,grupo)).flatMap(a=>{const t=themes.find(t=>t.id===a.temaId&&t.activo);return t?[[t.numeroOrden,t.nombre,[t.temaGaleta?'Galeta':'',t.temaSlap?'Slap':'',t.temaPropio?'Propio':''].filter(Boolean).join(' / '),a.realizado?'Ya lo saben':'Pendiente',a.repasando?'Repasando':'',a.notas||'']]:[];}).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1],'es'));}
 function repertoireText(nombre,rows){return 'Repertorio actual · '+nombre+'\n'+rows.map(r=>r[0]+'. '+r[1]+' · '+r[3]+(r[4]?' · '+r[4]:'')).join('\n');}
 function download(name,headers,rows){const blob=new Blob([csv(headers,rows)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function share(text){if(navigator.share)await navigator.share({title:'Resumen de PercuManager',text});else await navigator.clipboard.writeText(text);}
-return{csv,currentPeriod,periodRange,filterSessions,financialSummary,repertoire,repertoireText,download,share};});
+return{csv,currentPeriod,periodRange,filterSessions,reportAmount,financialSummary,repertoire,repertoireText,download,share};});

@@ -1,0 +1,50 @@
+Mi informe - revisión posterior al fallo de la demostración (14/12/2026)
+
+Hallazgos y cambios
+- La demostración anterior contenía solo seis sesiones: no validaba el histórico mensual.
+- Se sustituye el control month por selectores separados de mes y año; se comprueba
+  tanto la selección como el teclado, sin depender de un cambio de foco.
+- Se conserva Total (G) como origen del importe. Una advertencia de Precio/hora (E)
+  ya no excluye un Total válido. Los errores o valores ausentes en Total sí se avisan.
+- Se corrige el redondeo decimal (1.005 y -1.005), y se bloquean importes que exceden
+  la precisión permitida. Se suman céntimos exactos y se redondea la estimación del 35 %.
+- La interfaz explica que agrupa por día de sesión, incluye las no realizadas y
+  distingue el total registrado de lo cobrado y de lo pendiente.
+
+Origen y límites
+- Periodo: Día, columna F de Detalle. Importe: Total, columna G. Cobro: Pagado, A.
+- No se calcula precio por horas, no se usa el curso activo para ocultar históricos,
+  no se consulta Calendar para obtener importes ni se conoce la fecha de cobro.
+- El 35 % se mantiene como estimación sobre el pendiente, no como liquidación fiscal.
+- Se leyó el origen autorizado en modo de solo lectura y se guardó una captura
+  privada fuera del repositorio. La hoja mantuvo su fecha de modificación al terminar.
+- La vista de revisión puede usar esa captura local (2025/2026); no es información
+  en vivo. Todos los guardados de esta vista están bloqueados.
+
+Comprobaciones realizadas
+- Contraste independiente de 865 sesiones (391 de 2025 y 474 de 2026), 53 grupos,
+  meses y años completos: 1.404 comparaciones, ninguna discrepancia.
+- Navegador con la captura privada: los 24 meses, ambos años completos y CSV anuales
+  coinciden con la referencia independiente; cero llamadas API al cambiar los filtros.
+- Libro de control separado: 96 sesiones repartidas entre los 24 meses. Recorre la
+  lectura nativa por la API existente, normalización, filtros y presentación.
+- 28 escenarios de navegador a 320/412/768/1280 px: meses anteriores, cambio de año,
+  grupos simples y múltiples, conservación tras repintados, CSV, rangos y errores.
+- 362 pruebas de regresión: correctas. Compilación CSS y contratos DOM: correctos.
+- No se editaron celdas, permisos o Calendar, ni endpoints, autenticación o colas.
+
+Repetición local
+node --test sandbox/*.test.cjs
+node design-system/build-styles.cjs --check
+npx playwright test --config=playwright.personal.config.cjs
+
+Opciones privadas (nunca añadir los datos de entrada al repositorio)
+node projects/personal-report/audit-native-snapshot.cjs <captura-privada> <salida-privada>
+HORAS_PERSONAL_DATA=snapshot + HORAS_PERSONAL_SNAPSHOT=<captura>:
+  node sandbox/preview-personal.cjs
+PERCU_PRIVATE_CONTRAST=<salida de contraste>:
+  npx playwright test --config=playwright.snapshot.config.cjs
+En Windows se pueden usar las variables de entorno de PowerShell; PERCU_LOCAL_CHROME
+permite indicar el ejecutable de Chrome ya instalado.
+
+Pendiente: revisión del usuario y publicación. No se ha desplegado esta actualización.

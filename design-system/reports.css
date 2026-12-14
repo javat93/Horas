@@ -72,6 +72,8 @@
 #reports-dialog .report-personal-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 #reports-dialog .report-personal-filters [hidden] { display: none !important; }
 #reports-dialog .report-personal-filters input, #reports-dialog .report-personal-filters select { width: 100%; padding: 12px; box-sizing: border-box; }
+#reports-dialog .report-month-controls { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(96px,1fr); gap: 12px; min-width: 0; }
+#reports-dialog .report-data-note { margin: 0 0 16px; font-size: 13px; line-height: 1.6; color: var(--pm-on-surface-variant); }
 #reports-dialog .report-date-range, #reports-dialog .report-groups-field { grid-column: 1 / -1; min-width: 0; }
 #reports-dialog .report-date-range { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 #reports-dialog .report-group-picker { border: 1px solid var(--pm-outline); border-radius: 12px; background: var(--pm-surface-container-lowest); overflow: hidden; }
