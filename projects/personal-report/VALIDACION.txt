@@ -47,4 +47,4 @@ PERCU_PRIVATE_CONTRAST=<salida de contraste>:
 En Windows se pueden usar las variables de entorno de PowerShell; PERCU_LOCAL_CHROME
 permite indicar el ejecutable de Chrome ya instalado.
 
-Pendiente: revisión del usuario y publicación. No se ha desplegado esta actualización.
+Revisión aprobada por el usuario el 14/12/2026. Publicación de 1.7.3 en preparación.
