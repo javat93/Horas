@@ -908,42 +908,7 @@
 
         // Función para actualizar estadísticas financieras
         function updateFinancialStats() {
-            const statsInfo = document.getElementById('stats-info');
-            if (!statsInfo) return;
-
-            const reportScope=window.horasReportScope?.()||{curso:'all',grupo:''};
-            const reportEvents=window.ReportTools?ReportTools.filterSessions(eventos,reportScope,LocaleData.parseSpanish,GroupIdentity.id):eventos;
-            // Calcular totales
-            let totalCobrar = 0;
-            let totalPendiente = 0;
-
-            reportEvents.forEach(ev => {
-                if (!ev.pagado && !ev.amountWarning) {
-                    totalCobrar += ev.total;
-                    totalPendiente += ev.total;
-                }
-            });
-
-            // Estimación de IRPF configurada por el usuario.
-            const retencionIRPF = totalCobrar * 0.35;
-            const totalNeto = totalCobrar - retencionIRPF;
-
-            // Formatear números
-            const formatCurrency = (amount) => {
-                return LocaleData.currency(amount);
-            };
-
-            // Actualizar el span con la información financiera
-            statsInfo.innerHTML = `
-                <div class="financial-overview">
-                    <div class="financial-cards">
-                        <div class="financial-card financial-card-main"><span>Pendiente de cobro (bruto)</span><strong>${formatCurrency(totalCobrar)}</strong></div>
-                        <div class="financial-card"><span>IRPF estimado (35 %)</span><strong>${formatCurrency(retencionIRPF)}</strong></div>
-                        <div class="financial-card"><span>Estimado tras IRPF</span><strong>${formatCurrency(totalNeto)}</strong></div>
-                    </div>
-                    <details class="financial-explanation"><summary>Cómo se calcula</summary><p>Periodo: ${reportScope.curso==='all'?'todo el histórico':reportScope.curso}. Grupo: ${reportScope.grupo?'grupo seleccionado':'todos'}. Estos filtros son independientes de la lista de sesiones. Los importes sin interpretar se excluyen. IRPF estimado con el 35 % configurado; no es una liquidación fiscal.</p></details>
-                </div>
-            `;
+            window.horasPersonalReport?.refresh();
         }
 
         async function importFutureEvents(month, year) {
