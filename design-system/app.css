@@ -1515,3 +1515,37 @@ body:has(#protected-review-dialog,dialog[open]) { overflow: hidden; }
  #reports-dialog .financial-card { padding: 14px; }
  #reports-dialog .financial-card strong { font-size: 23px; }
 }
+/* Personal report: explicit periods and searchable multi-group selection. */
+#reports-dialog .report-personal-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+#reports-dialog .report-personal-filters [hidden] { display: none !important; }
+#reports-dialog .report-personal-filters input, #reports-dialog .report-personal-filters select { width: 100%; padding: 12px; box-sizing: border-box; }
+#reports-dialog .report-month-controls { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(96px,1fr); gap: 12px; min-width: 0; }
+#reports-dialog .report-data-note { margin: 0 0 16px; font-size: 13px; line-height: 1.6; color: var(--pm-on-surface-variant); }
+#reports-dialog .report-date-range, #reports-dialog .report-groups-field { grid-column: 1 / -1; min-width: 0; }
+#reports-dialog .report-date-range { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+#reports-dialog .report-group-picker { border: 1px solid var(--pm-outline); border-radius: 12px; background: var(--pm-surface-container-lowest); overflow: hidden; }
+#reports-dialog .report-group-picker > summary { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; color: var(--pm-on-surface-variant); font-size: 13px; list-style: none; }
+#reports-dialog .report-group-picker > summary::-webkit-details-marker { display: none; }
+#reports-dialog .report-group-picker > summary strong { display: block; color: var(--pm-on-surface); font-size: 16px; overflow-wrap: anywhere; }
+#reports-dialog .report-group-picker[open] > summary { border-bottom: 1px solid var(--pm-outline-variant); }
+#reports-dialog .report-group-controls { padding: 12px; }
+#reports-dialog .report-group-controls p { font-size: 12px; line-height: 1.5; color: var(--pm-on-surface-variant); margin-top: 8px; }
+#report-group-options { max-height: 228px; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px; scrollbar-gutter: stable; }
+#reports-dialog .report-group-option { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 8px; min-height: 52px; cursor: pointer; color: var(--pm-on-surface); font-size: 15px; border-top: 1px solid var(--pm-outline-variant); }
+#reports-dialog .report-group-option input[type=checkbox] { width: 24px; height: 24px; flex: 0 0 24px; accent-color: var(--pm-primary); }
+#reports-dialog .report-group-option span { overflow-wrap: anywhere; }
+#reports-dialog .report-group-actions { display: flex; justify-content: space-between; padding: 12px; gap: 12px; border-top: 1px solid var(--pm-outline-variant); }
+#reports-dialog .report-group-actions button { padding: 8px 12px; }
+#reports-dialog #report-groups-done { --pm-action-container: var(--pm-primary); --pm-action-content: var(--pm-on-primary); }
+#reports-dialog .report-group-selection { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#reports-dialog .report-group-selection:empty { display: none; }
+#reports-dialog .report-group-chip { padding: 8px 12px; max-width: 100%; overflow-wrap: anywhere; text-align: left; --pm-action-container: var(--pm-primary-container); --pm-action-content: var(--pm-on-primary-container); }
+#reports-dialog .report-scope-summary { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--pm-on-surface-variant); }
+#reports-dialog .report-empty, #reports-dialog .report-warning, #reports-dialog .report-empty-search { padding: 12px; border-radius: 12px; line-height: 1.6; font-size: 14px; margin-bottom: 12px; background: var(--pm-surface-container); color: var(--pm-on-surface-variant); }
+#reports-dialog .report-warning { border: 1px solid var(--pm-outline); }
+#reports-dialog #report-error { background: var(--pm-error-container); color: var(--pm-on-error-container); }
+#reports-dialog .financial-card-main { grid-column: 1 / -1; }
+@media (max-width:760px) {
+ #reports-dialog .report-personal-filters, #reports-dialog .report-date-range { grid-template-columns: minmax(0,1fr); }
+ #reports-dialog .financial-card strong { white-space: normal; overflow-wrap: anywhere; text-align: right; }
+}
